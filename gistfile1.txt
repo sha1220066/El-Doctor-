@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتب الدكتور للدعاية والإعلان</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --black: #0D0D0D;
+    --dark: #1A1A1A;
+    --white: #FFFFFF;
+    --light: #F5F5F5;
+    --gray: #888888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 999;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--red);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-phone {
+    background: var(--red);
+    color: var(--white);
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    direction: ltr;
+  }
+
+  .nav-phone:hover { background: var(--red-dark); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+
+  /* diagonal red accent background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(204,0,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(204,0,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-block;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.3rem 1.2rem;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 .red { color: var(--red); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--gray);
+    font-weight: 500;
+    margin: 1.2rem 0 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2.5rem;
+    border: 2px solid #444;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 80px 5%;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--gray);
+    font-size: 1.05rem;
+    font-weight: 500;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: var(--dark);
+    padding: 50px 5%;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat-num {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.95rem;
+    color: var(--gray);
+    font-weight: 500;
+    margin-top: 0.4rem;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--black); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--dark);
+    border: 1px solid #222;
+    border-right: 4px solid var(--red);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(204,0,0,0.18);
+  }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    color: var(--gray);
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* ===== PRICES ===== */
+  .prices { background: var(--dark); }
+
+  .prices-header { margin-bottom: 3rem; }
+
+  .prices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .price-card {
+    background: var(--black);
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); }
+
+  .price-card.featured {
+    border-color: var(--red);
+    position: relative;
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: var(--red);
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .price-head {
+    padding: 1.8rem 1.8rem 1rem;
+    border-bottom: 1px solid #222;
+  }
+
+  .price-card.featured .price-head { padding-top: 2.5rem; }
+
+  .price-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .price-name {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .price-amount {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    direction: ltr;
+    text-align: right;
+  }
+
+  .price-amount span {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  .price-body { padding: 1.5rem 1.8rem; }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .price-features li {
+    font-size: 0.95rem;
+    color: #ccc;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--red);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* ===== PRINTING TABLE ===== */
+  .print-table-wrap {
+    overflow-x: auto;
+    margin-top: 2.5rem;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Tajawal', sans-serif;
+    min-width: 500px;
+  }
+
+  .print-table th {
+    background: var(--red);
+    color: var(--white);
+    padding: 0.9rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  .print-table td {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ccc;
+    border-bottom: 1px solid #222;
+    text-align: right;
+  }
+
+  .print-table tr:hover td { background: #1e1e1e; color: var(--white); }
+
+  .print-table td:last-child {
+    color: var(--red);
+    font-weight: 800;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--black); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .contact-icon {
+    width: 50px; height: 50px;
+    background: var(--red);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .contact-text-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .contact-text-val {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--white);
+    direction: ltr;
+    text-align: right;
+  }
+
+  .contact-form {
+    background: var(--dark);
+    border: 1px solid #222;
+    border-right: 4px solid var(--red);
+    border-radius: 6px;
+    padding: 2.5rem;
+  }
+
+  .contact-form h3 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--red); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-group select option { background: var(--dark); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo { font-size: 1.2rem; font-weight: 900; }
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy { color: var(--gray); font-size: 0.9rem; font-weight: 500; }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">مكتب <span>الدكتور</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#prices">الأسعار</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <a href="tel:01015466320" class="nav-phone">📞 01015466320</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">دعاية · إعلان · طباعة</div>
+    <h1>مكتب <span class="red">الدكتور</span><br>للدعاية والإعلان</h1>
+    <p class="hero-sub">
+      نقدم لك حلول تصميم وطباعة احترافية بجودة عالية وأسعار تناسب الجميع
+    </p>
+    <div class="hero-actions">
+      <a href="#prices" class="btn-primary">اعرف الأسعار</a>
+      <a href="#contact" class="btn-outline">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="reveal">
+      <div class="stat-num">+500</div>
+      <div class="stat-label">عميل راضٍ</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">+1000</div>
+      <div class="stat-label">مشروع منجز</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">تسليم سريع</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">جودة مضمونة</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">ما نقدمه</div>
+      <h2 class="section-title">خدماتنا</h2>
+      <p class="section-desc">كل ما تحتاجه للدعاية والإعلان في مكان واحد</p>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">تصميم جرافيك</div>
+      <div class="service-desc">تصميم لوجوهات، كروت، بروشورات، وهوية بصرية كاملة بأسلوب احترافي</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🖨️</div>
+      <div class="service-name">طباعة رقمية وأوفست</div>
+      <div class="service-desc">طباعة جميع المطبوعات بألوان حية وجودة عالية على أفضل الخامات</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <div class="service-name">فليرات وبروشورات</div>
+      <div class="service-desc">تصميم وطباعة فليرات إعلانية وبروشورات تسويقية جذابة وفعّالة</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🪧</div>
+      <div class="service-name">لافتات وبنرات</div>
+      <div class="service-desc">طباعة بنرات ولافتات بأحجام مختلفة للمحلات والفعاليات والمؤتمرات</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💳</div>
+      <div class="service-name">كروت الشخصية</div>
+      <div class="service-desc">تصميم وطباعة كروت عمل بتصاميم مميزة وخامات فاخرة</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎀</div>
+      <div class="service-name">مستلزمات العلامة التجارية</div>
+      <div class="service-desc">أختام، مظاريف، أوراق رسمية، وكل مستلزمات هويتك التجارية</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRICES -->
+<section class="prices" id="prices">
+  <div class="prices-header reveal">
+    <div class="section-label">شفافية كاملة</div>
+    <h2 class="section-title">أسعار التصميم</h2>
+    <p class="section-desc">أسعار واضحة بدون مفاجآت — جودة عالية في متناول يدك</p>
+  </div>
+
+  <div class="prices-grid">
+    <div class="price-card reveal">
+      <div class="price-head">
+        <div class="price-category">تصميم</div>
+        <div class="price-name">لوجو / شعار</div>
+        <div class="price-amount">150 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>3 مقترحات مختلفة</li>
+          <li>تسليم PNG + PDF</li>
+          <li>تعديل مجاني واحد</li>
+          <li>حقوق ملكية كاملة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card featured reveal">
+      <div class="featured-tag">الأكثر طلباً</div>
+      <div class="price-head">
+        <div class="price-category">تصميم + طباعة</div>
+        <div class="price-name">هوية بصرية كاملة</div>
+        <div class="price-amount">600 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>لوجو احترافي</li>
+          <li>كارت شخصي (250 قطعة)</li>
+          <li>ورقة رسمية + مظروف</li>
+          <li>ختم + ملف جاهز</li>
+          <li>تسليم خلال 48 ساعة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-head">
+        <div class="price-category">تصميم</div>
+        <div class="price-name">بروشور / فليرة</div>
+        <div class="price-amount">80 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>تصميم وجه أو وجهين</li>
+          <li>تسليم جاهز للطباعة</li>
+          <li>صيغ متعددة (PDF/JPG)</li>
+          <li>تعديل مجاني</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-head">
+        <div class="price-category">تصميم</div>
+        <div class="price-name">بنر / لافتة</div>
+        <div class="price-amount">100 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>أي مقاس مطلوب</li>
+          <li>دقة طباعة عالية</li>
+          <li>تسليم سريع</li>
+          <li>تعديل مجاني</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-head">
+        <div class="price-category">سوشيال ميديا</div>
+        <div class="price-name">بوست إعلاني</div>
+        <div class="price-amount">50 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>تصميم بوست أو ستوري</li>
+          <li>مناسب لجميع المنصات</li>
+          <li>تعديل مجاني واحد</li>
+          <li>صيغة عالية الجودة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-head">
+        <div class="price-category">باقة</div>
+        <div class="price-name">باقة سوشيال (10 بوست)</div>
+        <div class="price-amount">400 <span>جنيه</span></div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>10 تصاميم مختلفة</li>
+          <li>توفير 100 جنيه</li>
+          <li>تسليم على مراحل</li>
+          <li>تعديلات غير محدودة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTING TABLE -->
+  <div style="margin-top: 4rem;">
+    <div class="section-label reveal">طباعة</div>
+    <h3 class="section-title reveal" style="font-size:1.8rem;">أسعار الطباعة</h3>
+    <p class="section-desc reveal">أسعار الطباعة حسب الكمية والنوع — التصميم يُحسب بشكل منفصل</p>
+
+    <div class="print-table-wrap reveal">
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>الكمية</th>
+            <th>المقاس</th>
+            <th>السعر</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>كارت شخصي</td>
+            <td>250 قطعة</td>
+            <td>9×5 سم</td>
+            <td>120 جنيه</td>
+          </tr>
+          <tr>
+            <td>كارت شخصي</td>
+            <td>500 قطعة</td>
+            <td>9×5 سم</td>
+            <td>200 جنيه</td>
+          </tr>
+          <tr>
+            <td>فليرة / إعلان</td>
+            <td>500 قطعة</td>
+            <td>A5</td>
+            <td>250 جنيه</td>
+          </tr>
+          <tr>
+            <td>فليرة / إعلان</td>
+            <td>1000 قطعة</td>
+            <td>A5</td>
+            <td>400 جنيه</td>
+          </tr>
+          <tr>
+            <td>بروشور ثلاثي</td>
+            <td>250 قطعة</td>
+            <td>A4 مطوي</td>
+            <td>350 جنيه</td>
+          </tr>
+          <tr>
+            <td>بنر</td>
+            <td>1 قطعة</td>
+            <td>80×200 سم</td>
+            <td>150 جنيه</td>
+          </tr>
+          <tr>
+            <td>بنر</td>
+            <td>1 قطعة</td>
+            <td>100×200 سم</td>
+            <td>180 جنيه</td>
+          </tr>
+          <tr>
+            <td>لافتة داخلية</td>
+            <td>1 قطعة</td>
+            <td>A3</td>
+            <td>60 جنيه</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label reveal">تواصل معنا</div>
+      <h2 class="section-title reveal">اتصل بنا الآن</h2>
+      <p class="section-desc reveal">نحن هنا لمساعدتك في تحقيق أفضل حملة إعلانية — تواصل معنا وابدأ مشروعك اليوم</p>
+
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-text-label">رقم الهاتف</div>
+            <div class="contact-text-val">01015466320</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-text-label">واتساب</div>
+            <div class="contact-text-val">01015466320</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-text-label">ساعات العمل</div>
+            <div class="contact-text-val" style="direction:rtl; font-size:1rem;">السبت – الخميس، 9ص – 9م</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem;" class="reveal">
+        <a href="tel:01015466320" class="btn-primary" style="margin-left:1rem;">📞 اتصل الآن</a>
+        <a href="https://wa.me/201015466320" target="_blank" class="btn-outline">💬 واتساب</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>أرسل طلبك</h3>
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" placeholder="اسمك الكريم">
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" placeholder="رقم للتواصل" style="direction:ltr; text-align:right;">
+      </div>
+      <div class="form-group">
+        <label>الخدمة المطلوبة</label>
+        <select>
+          <option value="">اختر الخدمة</option>
+          <option>تصميم لوجو</option>
+          <option>هوية بصرية كاملة</option>
+          <option>تصميم بروشور / فليرة</option>
+          <option>تصميم بنر / لافتة</option>
+          <option>طباعة كروت شخصية</option>
+          <option>طباعة فليرات</option>
+          <option>باقة سوشيال ميديا</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>تفاصيل الطلب</label>
+        <textarea placeholder="اكتب تفاصيل ما تحتاجه..."></textarea>
+      </div>
+      <a href="https://wa.me/201015466320" target="_blank" class="btn-primary" style="display:block; text-align:center;">
+        إرسال عبر واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">مكتب <span>الدكتور</span> للدعاية والإعلان</div>
+  <div class="footer-copy">جميع الحقوق محفوظة © 2024</div>
+  <a href="tel:01015466320" class="nav-phone">01015466320</a>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
